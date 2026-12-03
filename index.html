@@ -142,6 +142,9 @@ function field(id, label, input, hint, required) {
   input.id = id;
   return el('div', { class: 'field' }, [el('label', { for: id, class: required ? 'req' : null, text: label }), input, hint ? el('div', { class: 'hint', text: hint }) : null]);
 }
+// "at Godstowe" when the invite is for a taster at one venue (they stay on the waiting list for both)
+function whereTasters() { var d = ST.data || {}; return d.tasterVenue ? 'at ' + d.tasterVenue : 'at your venues'; }
+
 function select(opts, value) {
   var s = el('select');
   s.appendChild(el('option', { value: '', text: 'Please choose' }));
@@ -375,8 +378,8 @@ function showChoose(msg) {
     el('h1', { text: group ? 'Choose your taster' : 'Choose a taster for ' + kids[0].first }),
     ST.availNew ? el('div', { class: 'note', text: 'Thanks for telling us which days suit. We\'ll use them to find a regular lesson space after the taster.' }) : ST.availChanged ? el('div', { class: 'note', text: 'Thanks for updating your availability. We\'ll use it to find a regular lesson space after the taster. Please bear in mind that changes can affect which lessons we can offer and how soon a space comes up.' }) : null,
     el('p', { text: opts.length
-      ? (group ? 'Tasters for ' + kidsNames() + ' on the same visit, at your venues over the next ' + weeks + ' weeks. Each taster is 15 minutes and free.'
-               : 'Tasters at your venues over the next ' + weeks + ' weeks. Each taster is 15 minutes and free. Pick the one that suits you best.')
+      ? (group ? 'Tasters for ' + kidsNames() + ' on the same visit, ' + whereTasters() + ' over the next ' + weeks + ' weeks. Each taster is 15 minutes and free.'
+               : 'Tasters ' + whereTasters() + ' over the next ' + weeks + ' weeks. Each taster is 15 minutes and free. Pick the one that suits you best.')
       : 'Sorry, there are no tasters you can book in the next ' + weeks + ' weeks just now.' }),
     list, err,
     el('div', { class: 'info' }, [el('div', { class: 't', text: 'New tasters are added regularly' }),
@@ -658,7 +661,7 @@ function showChange(msg) {
   } });
   screen([
     el('h1', { text: 'Choose a new date' }),
-    el('p', { text: opts.length ? 'Tasters at your venues over the next ' + (d.weeks || 4) + ' weeks. Your current booking stays in place until you choose a new one.'
+    el('p', { text: opts.length ? 'Tasters ' + whereTasters() + ' over the next ' + (d.weeks || 4) + ' weeks. Your current booking stays in place until you choose a new one.'
                                 : 'Sorry, there are no other tasters you can change to just now. Your current booking is still in place.' }),
     list, err, opts.length ? go : null,
     el('button', { type: 'button', class: 'btn link', text: 'Back to my booking', onclick: function () { showManage(); } })
