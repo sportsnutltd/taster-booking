@@ -370,8 +370,9 @@ function showChoose(msg) {
       ]);
     }).catch(function () { idle(none); showChoose('We couldn\'t connect. Please check your internet and try again.'); });
   } });
-  var sibs = d.siblingsWaiting && !group ? el('button', { type: 'button', class: 'btn secondary',
-    text: 'I\'d rather wait until ' + d.siblingsWaiting + ' can come too', onclick: function () { confirmBox(sibs, 'waitsibs'); } }) : null;
+  var waitLabel = d.wait ? d.wait.button : d.siblingsWaiting ? 'I\'d rather wait until ' + d.siblingsWaiting + ' can come too' : '';
+  var sibs = waitLabel && !group ? el('button', { type: 'button', class: 'btn secondary',
+    text: waitLabel, onclick: function () { confirmBox(sibs, 'waitsibs'); } }) : null;
   var weeks = d.weeks || 4;
   screen([
     el('div', { class: 'step', text: 'Step 3 of 4' }),
@@ -401,6 +402,7 @@ function confirmBox(btn, action) {
   var d = ST.data;
   var txt = action === 'nonesuit'
     ? 'We\'ll keep ' + kidsNames() + ' on our waiting list and be in touch when the next tasters are ready. This code will then stop working.'
+    : d.wait ? d.wait.confirm
     : 'No problem - we\'ll keep ' + kidsNames() + ' on our waiting list and be in touch when we can offer tasters to ' + kidsNames() + ' and ' + d.siblingsWaiting + ' together. This code will then stop working.';
   if (btn.dataset.sure !== '1') {
     btn.dataset.sure = '1'; btn.textContent = 'Yes, that\'s right';
@@ -414,6 +416,7 @@ function confirmBox(btn, action) {
       el('h1', { text: 'Thank you for letting us know' }),
       el('p', { text: action === 'nonesuit'
         ? 'We\'ll keep ' + kidsNames() + ' on our waiting list and be in touch when the next tasters are ready. There\'s nothing you need to do in the meantime.'
+        : d.wait ? d.wait.done
         : 'We\'ll keep ' + kidsNames() + ' on our waiting list and be in touch when there\'s room for ' + kidsNames() + ' and ' + d.siblingsWaiting + ' together. There\'s nothing you need to do in the meantime.' }),
       el('p', { class: 'small' }, ['Questions? Email ', el('a', { href: 'mailto:info@sports-nut.co.uk', text: 'info@sports-nut.co.uk' })])
     ]);
