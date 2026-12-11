@@ -381,7 +381,9 @@ function showChoose(msg) {
     el('p', { text: opts.length
       ? (group ? 'Tasters for ' + kidsNames() + ' on the same visit, ' + whereTasters() + ' over the next ' + weeks + ' weeks. Each taster is 15 minutes and free.'
                : 'Tasters ' + whereTasters() + ' over the next ' + weeks + ' weeks. Each taster is 15 minutes and free. Pick the one that suits you best.')
-      : 'Sorry, there are no tasters you can book in the next ' + weeks + ' weeks just now.' }),
+      : (d.earliest ? 'There are no tasters to book from ' + d.earliest.text + ' just yet - new tasters are added regularly, so please check back with your code.'
+                    : 'Sorry, there are no tasters you can book in the next ' + weeks + ' weeks just now.') }),
+    d.earliest ? el('div', { class: 'note', text: 'Tasters are shown from ' + d.earliest.text + (d.earliest.why ? ' (' + d.earliest.why + ')' : '') + '.' }) : null,
     list, err,
     el('div', { class: 'info' }, [el('div', { class: 't', text: 'New tasters are added regularly' }),
       el('p', { style: 'font-size:15px', text: 'If none suit today, do check back with your code before it ends on ' + expiryText() + '. If nothing suits by then, we\'ll keep ' + kidsNames() + ' on our waiting list.' })]),
